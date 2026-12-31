@@ -5,6 +5,12 @@
 !/index.html
 !/boards.json
 !/demo.mp4
+!/404.html
+!/sitemap.xml
+!/[0-9]*/
+!/q/
+!/og/
+!/.github/
 !/pipeline/
 /pipeline/*
 !/pipeline/ask.py
@@ -15,5 +21,8 @@
 !/pipeline/label.py
 !/pipeline/make.py
 !/pipeline/pick.py
+!/pipeline/solve.py
+!/pipeline/refresh.py
+!/pipeline/test_refresh.py
 !/pipeline/build_puzzle.py
 !/pipeline/puzzle_template.html

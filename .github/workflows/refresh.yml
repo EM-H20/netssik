@@ -1,0 +1,29 @@
+# 새 주의 답이 나오면 판의 숫자와 측정 주를 갱신해 다시 배포한다. 월요일과 수요일 아침 6시 17분(한국)에 확인한다.
+name: 새 답으로 갱신
+on:
+  schedule: [{cron: "17 21 * * 0,2"}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 답 받아 갱신
+        env: {KEY: "${{ secrets.GENRANK_API_KEY }}"}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::저장소 비밀 값 GENRANK_API_KEY가 없습니다"; exit 1; fi
+          printf 'GENRANK_API_KEY=%s\n' "$KEY" > .env
+          cd pipeline && python3 test_refresh.py && python3 refresh.py && python3 build_puzzle.py
+      - name: 바뀌었으면 올리고 배포
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git add boards.json index.html 404.html sitemap.xml q [0-9]*
+          if git diff --cached --quiet; then echo "새 답이 없습니다"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: 새 주의 답으로 판 갱신"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

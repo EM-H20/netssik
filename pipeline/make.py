@@ -1,12 +1,12 @@
 """자동 출제. 거른 이름(labeled.json) → 겹치는 질문 넷 → 답이 하나인지(GenRank 답 기준) → 상식으로도 하나인지(Claude) → 답 모르는 Claude가 풀기."""
-import json, random, re, sys
+import json, random, sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from pathlib import Path
 from ask import claude
 from sift_all import load
+from solve import norm, solve
 H = Path(__file__).parent; now = load(); Q = json.loads((H / "data/labeled.json").read_text())
-norm = lambda s: re.sub(r"[^0-9a-z가-힣]", "", s.lower())
 def same(a, b): a, b = norm(a), norm(b); return a == b or (min(len(a), len(b)) >= 2 and (a in b or b in a))
 CARD = {"type": "object", "required": ["rows"], "properties": {"rows": {"type": "array", "items": {"type": "object", "required": ["name", "card"], "properties": {"name": {"type": "string"}, "card": {"type": "string"}}}}}}
 def hides(n, q): return any(n[i:i + 2] in q and " " not in n[i:i + 2] for i in range(len(n) - 1))
@@ -35,16 +35,6 @@ for s, z in now.items():
 WEEK = "2026-12-27"  # 화면에 적는 측정 주. 다른 주 답만 있는 질문은 쓰지 않는다
 P = {s: pool(q) for s, q in Q.items() if q["public"] == 2 and {r["week_start"] for r in now[s]["responses"]} == {WEEK}}; P = {s: p for s, p in P.items() if len(p) >= 4}
 def hit(s, n): return norm(n["short"]) in now[s]["_t"] or norm(n["name"]) in now[s]["_n"]
-def solve(fit, cap=2):
-    """fit: 이름마다 들어갈 수 있는 묶음 번호들. 푸는 방법 수(cap에서 멈춤)."""
-    F = sorted(fit, key=len); k = 0
-    def go(i, c):
-        nonlocal k
-        if k >= cap: return
-        if i == len(F): k += 1; return
-        for g in F[i]:
-            if c[g] < 4: c[g] += 1; go(i + 1, c); c[g] -= 1
-    go(0, [0] * 4); return k
 def near(a, b): x, y = ({norm(n["short"]) for n in P[s]} for s in (a, b)); return len(x & y) / min(len(x), len(y))
 def table():
     """주제마다 이름 x 질문 표. 보통 사람이 그 이름을 그 질문의 답으로 받아들일지."""
