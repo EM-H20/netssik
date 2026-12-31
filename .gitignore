@@ -1,0 +1,18 @@
+# 허용한 파일만 올린다. API 키(.env)와 GenRank 원본 답(pipeline/data)은 올리지 않는다.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/boards.json
+!/pipeline/
+/pipeline/*
+!/pipeline/ask.py
+!/pipeline/fetch.py
+!/pipeline/more.py
+!/pipeline/sift.py
+!/pipeline/sift_all.py
+!/pipeline/label.py
+!/pipeline/make.py
+!/pipeline/pick.py
+!/pipeline/build_puzzle.py
+!/pipeline/puzzle_template.html

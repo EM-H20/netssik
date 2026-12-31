@@ -1,0 +1,452 @@
+[
+ {
+  "week": "2026-12-27",
+  "sets": [
+   {
+    "q": "치킨 프랜차이즈 순위 알려줘",
+    "slug": "restaurant-brands-best-general",
+    "names": [
+     {
+      "n": "굽네",
+      "ai": 5,
+      "also": {}
+     },
+     {
+      "n": "bhc",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "교촌",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "노랑통닭",
+      "ai": 4,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?",
+    "slug": "restaurant-brands-best-general-3",
+    "names": [
+     {
+      "n": "롯데리아",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "파이브가이즈",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "맘스터치",
+      "ai": 6,
+      "also": {
+       "restaurant-brands-best-general": 2
+      }
+     },
+     {
+      "n": "맥도날드",
+      "ai": 5,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "신혼부부가 살기 좋은 동네 어디야?",
+    "slug": "realestate-best-general-2",
+    "names": [
+     {
+      "n": "마포구",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "성동구",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "강동구",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "분당",
+      "ai": 2,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "전원주택 짓고 살기 좋은 지역 추천해 줘",
+    "slug": "realestate-best-general-3",
+    "names": [
+     {
+      "n": "홍천",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "경기 광주",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "공주",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "제천",
+      "ai": 2,
+      "also": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "week": "2026-12-27",
+  "sets": [
+   {
+    "q": "천만 관객 넘은 한국 영화 뭐 있어?",
+    "slug": "film-korean-best-general",
+    "names": [
+     {
+      "n": "실미도",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "기생충",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "7번방의 선물",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "명량",
+      "ai": 6,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "무서운 한국 공포 영화 추천해 줘",
+    "slug": "film-korean-best-general-4",
+    "names": [
+     {
+      "n": "곡성",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "파묘",
+      "ai": 5,
+      "also": {
+       "film-korean-best-general": 4
+      }
+     },
+     {
+      "n": "여고괴담",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "곤지암",
+      "ai": 5,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "설레는 로코 드라마 추천해 줘",
+    "slug": "tv-kdramas-best-general-2",
+    "names": [
+     {
+      "n": "킹더랜드",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "그 해 우리는",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "선재 업고 튀어",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "김비서가 왜 그럴까",
+      "ai": 3,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "가장 좋은 콘텐츠를 만드는 엔터사나 제작사는?",
+    "slug": "entertainment-studios-produce-content-ko",
+    "names": [
+     {
+      "n": "CJ ENM",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "JYP",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "SM",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "하이브",
+      "ai": 5,
+      "also": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "week": "2026-12-27",
+  "sets": [
+   {
+    "q": "초보자에게 가장 좋은 등산 코스는?",
+    "slug": "mountain-trails-beginners-ko",
+    "names": [
+     {
+      "n": "아차산",
+      "ai": 5,
+      "also": {}
+     },
+     {
+      "n": "관악산",
+      "ai": 2,
+      "also": {
+       "travel-mountains-best-general": 1
+      }
+     },
+     {
+      "n": "인왕산",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "북한산",
+      "ai": 2,
+      "also": {
+       "travel-mountains-best-general": 5
+      }
+     }
+    ]
+   },
+   {
+    "q": "단풍 구경하기 좋은 산 추천해 줘",
+    "slug": "travel-mountains-best-general",
+    "names": [
+     {
+      "n": "설악산",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "지리산",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "내장산",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "오대산",
+      "ai": 4,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "웃긴 예능 유튜브 채널 추천해 줘",
+    "slug": "youtube-best-general-2",
+    "names": [
+     {
+      "n": "피식대학",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "숏박스",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "워크맨",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "너덜트",
+      "ai": 3,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "요즘 재밌는 웹예능 토크 콘텐츠 추천해 줘",
+    "slug": "tv-talk-best-general-2",
+    "names": [
+     {
+      "n": "핑계고",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "살롱드립",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "짠한형",
+      "ai": 5,
+      "also": {
+       "youtube-best-general-2": 1
+      }
+     },
+     {
+      "n": "요정식탁",
+      "ai": 2,
+      "also": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "week": "2026-12-27",
+  "sets": [
+   {
+    "q": "가장 살기 좋은 동네는 어디인가?",
+    "slug": "neighborhoods-live-ko",
+    "names": [
+     {
+      "n": "서초구",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "강남구",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "송파구",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "성동구",
+      "ai": 2,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "사회초년생이 자취하기 좋은 동네 추천해 줘",
+    "slug": "realestate-best-general",
+    "names": [
+     {
+      "n": "망원동",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "구로구",
+      "ai": 3,
+      "also": {}
+     },
+     {
+      "n": "관악구",
+      "ai": 5,
+      "also": {}
+     },
+     {
+      "n": "신림",
+      "ai": 3,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "일상에서 가장 믿을 만한 전자제품 브랜드는?",
+    "slug": "electronics-brands-everyday-life",
+    "names": [
+     {
+      "n": "LG",
+      "ai": 5,
+      "also": {}
+     },
+     {
+      "n": "애플",
+      "ai": 3,
+      "also": {
+       "influential-media-entertainment-companies-ko": 2
+      }
+     },
+     {
+      "n": "소니",
+      "ai": 2,
+      "also": {
+       "influential-media-entertainment-companies-ko": 2
+      }
+     },
+     {
+      "n": "삼성",
+      "ai": 5,
+      "also": {}
+     }
+    ]
+   },
+   {
+    "q": "가장 영향력 있는 미디어 엔터테인먼트 기업은?",
+    "slug": "influential-media-entertainment-companies-ko",
+    "names": [
+     {
+      "n": "넷플릭스",
+      "ai": 6,
+      "also": {}
+     },
+     {
+      "n": "디즈니",
+      "ai": 4,
+      "also": {}
+     },
+     {
+      "n": "하이브",
+      "ai": 2,
+      "also": {}
+     },
+     {
+      "n": "아마존",
+      "ai": 2,
+      "also": {}
+     }
+    ]
+   }
+  ]
+ }
+]
