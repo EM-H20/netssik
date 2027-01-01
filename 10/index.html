@@ -21,11 +21,11 @@ h1{font:400 40px/1 var(--fat);margin:0}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 button{font:800 16px/1.2 "Gothic A1","Apple SD Gothic Neo",sans-serif;color:var(--ink);cursor:pointer;border:0;border-radius:12px;touch-action:manipulation}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}h2:focus-visible{outline:0}
-#board{container-type:inline-size}
+#board,.sec{container-type:inline-size}
 #grid,.four{--w:calc((100cqi - 24px)/4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
 /* 패: 앞면 아래로 옆면 두께가 보인다 */
 .tile{display:grid;place-content:center;text-align:center;height:clamp(68px,19cqi,92px);padding:4px;border-radius:12px;background:var(--face);color:var(--ink);font-weight:800;line-height:1.2;
-  font-size:clamp(13px,calc((var(--w) - 10px)/var(--n)),22px);overflow-wrap:anywhere;box-shadow:0 7px 0 var(--edge),0 12px 14px -4px #0003;transition:transform .22s var(--out),box-shadow .22s var(--out),background-color .12s}
+  font-size:clamp(13px,calc((var(--w) - 10px)/var(--n)),min(22px,calc(var(--w)*.22)));overflow-wrap:anywhere;box-shadow:0 7px 0 var(--edge),0 12px 14px -4px #0003;transition:transform .22s var(--out),box-shadow .22s var(--out),background-color .12s}
 @media(hover:hover){button.tile:not([aria-pressed=true]):hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--edge),0 15px 16px -4px #0003}}
 .tile[aria-pressed=true]{background:var(--hot);transform:translateY(-4px);box-shadow:0 11px 0 var(--hotedge),0 18px 16px -4px #0004}
 button.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 4px 6px -2px #0003}
@@ -39,11 +39,14 @@ button.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 4p
 #life i{width:14px;height:18px;border-radius:4px;background:var(--face);box-shadow:0 3px 0 var(--edge);transition:.3s var(--out)}#life i.x{background:var(--deep);box-shadow:none;transform:translateY(3px)}
 .row{display:flex;gap:8px}.row button{min-height:54px;padding:0 16px;background:var(--deep);color:#fff}
 .row button:hover:enabled{background:#053a2f}.row button:disabled{cursor:default}#clear:disabled{color:#8fb8ab}
-.row .main{flex:1;background:var(--hot);color:var(--ink);font-size:18px}.row .main:hover:enabled{background:#ffc659}.row .main:disabled{background:var(--deep);color:var(--soft);font-size:16px}
-#end{padding-top:12px}
+.row .main{flex:1;background:var(--hot);color:var(--ink);font-size:18px}.row .main:hover:enabled{background:#ffc659}.row .main:enabled,a.main{box-shadow:0 5px 0 var(--hotedge);transition:transform .22s var(--out),box-shadow .22s var(--out)}.row .main:enabled:active,a.main:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hotedge)}.row .main:disabled{background:var(--deep);color:var(--soft);font-size:16px}
+/* 다 풀면 네 묶음을 낮춰 결과와 도전장 버튼이 첫 화면에 들어오게 한다 */
+#done.all .set{margin-bottom:10px}#done.all .set>a{padding:5px 0;font-size:17px}.set .tile{height:auto;min-height:68px;padding:6px 4px}#done.all .tile,.mini .tile{min-height:54px}
+#done.win .tile{animation:hop .5s var(--out) calc(.35s + var(--i)*35ms)}@keyframes hop{35%{transform:translateY(-10px);box-shadow:0 15px 0 var(--e)}}
+#end{padding-top:8px}.sum{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.sum h2{margin:0}.sum #vs{margin:6px 0 0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:0;padding:0;list-style:none}#list a{display:grid;place-content:center;border-radius:12px;font-weight:800;text-decoration:none;min-height:48px;background:var(--deep);color:#fff}#list a:hover{background:#053a2f}#list .ok{background:var(--c3);color:var(--ink)}#list .ok:hover{background:#ffe97d}#list [aria-current]{outline:2px solid #fff;outline-offset:2px}
 h2{font:400 clamp(26px,7.6vw,34px)/1.2 var(--fat);margin:0 0 14px;text-wrap:balance}
-#marks{display:grid;gap:5px;margin-bottom:20px}#marks div{display:flex;gap:5px}#marks i{width:26px;height:20px;border-radius:5px;background:var(--c)}
+#marks{display:grid;gap:3px;flex:none}#marks div{display:flex;gap:3px}#marks i{width:16px;height:12px;border-radius:3px;background:var(--c)}
 h3{font-size:16px;font-weight:800;margin:24px 0 4px}#why{margin:0;padding:0;list-style:none}#why li{padding:4px 0}
 .hint{margin:0 0 4px;color:var(--soft)}
 footer{margin-top:28px;font-size:14px;color:var(--soft)}
@@ -51,10 +54,16 @@ footer{margin-top:28px;font-size:14px;color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 ::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--out)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#hint{margin-top:20px}summary{cursor:pointer;font-weight:700;padding:10px 0}#hint ul,.plain{margin:0;padding:0;list-style:none}#hint li,.plain li{padding:5px 0}
-#note{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--deep);font-weight:700}
+#hint{margin-top:20px}summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid;border-width:0 2.4px 2.4px 0;transform:rotate(45deg);transition:transform .22s var(--out)}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.fold{margin-top:12px}#hint ul,.plain{margin:0;padding:0;list-style:none}#hint li,.plain li{padding:5px 0}
+#note{margin:14px 0 16px;padding:12px 14px;border-radius:12px;background:var(--deep);font-weight:700}
 .about p{margin:0 0 8px;text-wrap:pretty}.about{margin-top:28px}
-#end .row{flex-wrap:wrap}#next{flex:1 0 100%}#copy,#again{flex:1 1 0}
+#end .row{flex-wrap:wrap;gap:13px 8px}#dare{flex:1 0 100%}#next,#copy,#again{flex:1 1 0;padding:0 8px}#vs{font-weight:700}
+.sec{margin-top:40px}.sec h2{margin-bottom:6px}/* 어제 판은 어두운 천 위에 놓아 오늘 판과 나눈다 */
+#yday{margin-top:36px;padding:28px 0 24px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}#ykey{margin-top:12px}.mini .set{margin-bottom:14px}.mini .set>a{padding:6px 0;font-size:16px}
+.sec p{text-wrap:pretty}#ytrap{margin:18px 0 4px}#ytrap:empty{display:none}.go{display:inline-block;padding:10px 0;font-weight:700}
+.fact{padding:18px 0 14px}.fact b{font-size:20px;line-height:1.35;display:block;text-wrap:balance}.fact p{margin:8px 0 0}.fact a{display:inline-block;padding:8px 0}
+.pips{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pips li{display:grid;grid-template-columns:minmax(0,8.2em) auto max-content;gap:12px;align-items:center;font-weight:700;white-space:nowrap}.pips span{display:flex;gap:5px}.pips i{width:16px;height:20px;border-radius:4px;background:var(--deep)}.pips .on{background:var(--c);box-shadow:0 3px 0 var(--e)}
 </style></head><body><main>
 <script>addEventListener("error",()=>{const n=document.getElementById("note");if(n){n.textContent="게임을 불러오지 못했어요. 새로고침해 주세요.";n.hidden=false}})</script>
 <header><span class="logo" aria-hidden="true"><i style="--c:var(--c0)"></i><i style="--c:var(--c1)"></i><i style="--c:var(--c2)"></i><i style="--c:var(--c3)"></i></span><h1>넷씩</h1><span id="no">10번</span></header>
@@ -64,10 +73,12 @@ footer{margin-top:28px;font-size:14px;color:var(--soft)}
 <div id="play"><div id="bar"><span id="msg" role="status"></span><span id="life"></span></div>
 <div class="row"><button id="mix">섞기</button><button id="clear">다시 고르기</button><button id="go" class="main" disabled>네 개를 고르세요</button></div>
 <details id="hint"><summary>힌트로 질문 네 개 보기</summary><ul><li><a href="https://www.genrank.com/ko-kr/q/cities-best-general-3" target="_blank" rel="noopener">은퇴하고 살기 좋은 도시 추천해 줘</a></li><li><a href="https://www.genrank.com/ko-kr/q/cities-visit-travelers-ko" target="_blank" rel="noopener">여행하기 가장 좋은 도시는?</a></li><li><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-2" target="_blank" rel="noopener">프리미엄 카페 프랜차이즈 중에 커피 맛있는 곳 어디야?</a></li><li><a href="https://www.genrank.com/ko-kr/q/food-best-general-6" target="_blank" rel="noopener">인기 있는 음료 브랜드 순위 알려줘</a></li></ul><p class="hint">질문을 누르면 GenRank.com에 정답이 나와요.</p></details></div>
-<section id="end" hidden><h2 id="et" tabindex="-1"></h2><div id="marks" aria-hidden="true"></div>
-<div class="row"><button id="next" class="main">다음 판 풀기</button><button id="copy">결과 복사하기</button><button id="again">다시 풀기</button></div>
+<section id="end" hidden><div class="sum"><div><h2 id="et" tabindex="-1"></h2><p id="vs" hidden></p></div><div id="marks" aria-hidden="true"></div></div>
+<div class="row"><button id="dare" class="main">친구에게 도전장 보내기</button><button id="next">다음 판</button><button id="copy">결과 복사</button><button id="again">다시 풀기</button></div>
 <div id="both"><h3>두 질문에 모두 나온 이름</h3><ul id="why"></ul></div>
-<h3>질문마다 더 보기</h3><ul id="more" class="plain"></ul></section>
+<details class="fold"><summary>질문마다 더 보기</summary><ul id="more" class="plain"></ul></details></section>
+
+
 <nav aria-label="판 고르기"><h3 id="today">다른 판</h3><ul id="list"><li><a href="../1/">1</a></li><li><a href="../2/">2</a></li><li><a href="../3/">3</a></li><li><a href="../4/">4</a></li><li><a href="../5/">5</a></li><li><a href="../6/">6</a></li><li><a href="../7/">7</a></li><li><a href="../8/">8</a></li><li><a href="../9/">9</a></li><li><a href="../10/">10</a></li><li><a href="../11/">11</a></li><li><a href="../12/">12</a></li></ul></nav>
 <section class="about"><h3>푸는 방법</h3><p>이름 16개는 AI가 네 가지 질문에 답한 이름이에요. 같은 질문의 답 같은 이름 네 개를 고르고 묶기를 누르세요. 네 번 틀리면 끝나요. 두 질문에 모두 나온 이름이 함정이에요.</p>
 <h3>이름은 어디서 왔나요</h3><p>GenRank.com은 같은 질문을 여러 AI에게 하고 답을 모아요. 그 답에 나온 이름으로 판을 만들어요. ‘AI 5곳’은 그 이름을 답한 AI의 수예요.</p></section>
@@ -78,6 +89,8 @@ const B=[{"week":"2026-12-27","sets":[{"q":"치킨 프랜차이즈 순위 알려
 const DAY=Math.floor((Date.now()+9*36e5)/864e5)-Math.floor(Date.UTC(2027,0,1)/864e5),TODAY=((DAY%B.length)+B.length)%B.length;
 const load=i=>{try{return JSON.parse(localStorage.getItem('netssik-'+B[i].sets[0].slug))}catch{return null}},note=t=>{$('note').textContent=t;$('note').hidden=!t},save=o=>{try{localStorage.setItem('netssik-'+P[0].slug,JSON.stringify(o))}catch{note('기록을 저장하지 못했어요. 창을 닫으면 처음부터 다시 풀어야 해요.')}};
 let cur,P,left,sel,life,log,tried,solved;
+// 도전장 주소의 ?vs=0~4는 보낸 친구가 틀린 횟수다. 4면 끝까지 못 묶은 것이다
+const vs=new URLSearchParams(location.search).get('vs'),VS=PAGE&&/^[0-4]$/.test(vs)?+vs:null,did=k=>k===4?'끝까지 묶지 못했어요':k?`${k}번 틀리고 다 묶었어요`:'실수 없이 다 묶었어요';
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const say=t=>$('msg').textContent=t;
@@ -89,18 +102,19 @@ function tile(tag,w){const b=el(tag,'','tile'),L=[];
 function draw(){
   $('grid').replaceChildren(...left.map(w=>{const b=tile('button',w);b.setAttribute('aria-pressed',sel.has(w.n));b.setAttribute('aria-label',w.n);
     b.onclick=()=>{if(sel.has(w.n))sel.delete(w.n);else if(sel.size<4)sel.add(w.n);b.setAttribute('aria-pressed',sel.has(w.n));ready()};return b}));
-  $('done').replaceChildren(...solved.map(open));ready();
+  $('done').replaceChildren(...solved.map(g=>open(g)));$('done').className=left.length?'':life?'all win':'all';ready();
   $('life').replaceChildren(el('span','남은 기회','cap'),el('span',life+'번','sr'),...[0,1,2,3].map(i=>el('i','',i<life?'':'x')))}
 function ready(){const k=4-sel.size;$('go').disabled=k>0;$('go').textContent=k?(k===4?'네 개를 고르세요':`${k}개 더 고르세요`):'묶기';$('clear').disabled=k===4}
-function open(g){const s=P[g],d=el('div','','set'),a=el('a'),f=el('div','','four');d.style.cssText=`--c:var(--c${g});--e:var(--e${g})`;
+function open(g,S=P){const s=S[g],d=el('div','','set'),a=el('a'),f=el('div','','four');d.style.cssText=`--c:var(--c${g});--e:var(--e${g})`;
   a.href='https://www.genrank.com/ko-kr/q/'+s.slug;a.target='_blank';a.rel='noopener';a.append(el('span',s.q));a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" role="img" aria-label="GenRank.com에서 보기"><path d="M5 3h8v8M13 3 3 13"/></svg>');
-  f.append(...s.names.map((n,j)=>{const t=tile('div',{n:n.n,i:g*4+j});t.append(el('small',`AI ${n.ai}곳`));return t}));d.append(a,f);return d}
+  f.append(...s.names.map((n,j)=>{const t=tile('div',{n:n.n,i:g*4+j});t.style.setProperty('--i',g*4+j);t.append(el('small',`AI ${n.ai}곳`));return t}));d.append(a,f);return d}
 function list(){$('list').replaceChildren(...B.map((_,i)=>{const l=el('li'),b=el('a',i+1),d=(i===cur?life>0&&!left.length:load(i)?.win);b.setAttribute('aria-label',`${i+1}번 판${i===TODAY?', 오늘의 판':''}${d?', 풀었어요':''}`);if(d)b.className='ok';if(i===cur)b.setAttribute('aria-current','true');b.href=ROOT+(i+1)+'/';l.append(b);return l}))}
 function keep(){save({solved,life,log,tried:[...tried],win:life>0&&!left.length});list()}
 function finish(win){
   if(!win){P.forEach((_,g)=>solved.includes(g)||solved.push(g));left=[]}
-  draw();$('play').hidden=true;$('lead').textContent='질문을 누르면 GenRank.com에서 AI의 답을 볼 수 있어요.';
-  $('et').textContent=win?(life===4?'실수 없이 다 묶었어요':`${4-life}번 틀리고 다 묶었어요`):'아쉬워요. 답은 이랬어요';
+  draw();$('play').hidden=true;$('lead').textContent='질문을 누르면 GenRank.com의 답이 열려요.';
+  $('et').textContent=win?did(4-life):'아쉬워요. 답은 이랬어요';
+  if(VS!==null){const k=4-life;$('vs').textContent=`친구는 ${did(VS)}. `+(k<VS?'이번 판은 내가 이겼어요.':k>VS?'이번 판은 친구가 이겼어요.':'이번 판은 비겼어요.');$('vs').hidden=false;$('dare').textContent='친구에게 내 결과 보내기';note('')}
   $('marks').replaceChildren(...log.map(r=>{const d=el('div');d.append(...r.map(g=>{const i=el('i');i.style.setProperty('--c',`var(--c${g})`);return i}));return d}));
   const W=P.flatMap(s=>s.names.flatMap(n=>Object.entries(n.also).map(([t,c])=>{const l=el('li');l.append(el('b',n.n),`: “${P.find(x=>x.slug===t).q}”에도 AI\u00a0${c}곳`);return l})));
   $('more').replaceChildren(...P.map(q=>{const l=el('li'),a=el('a',q.q);a.href=ROOT+'q/'+q.slug+'/';l.append(a);return l}));$('why').replaceChildren(...W);$('both').hidden=!W.length;$('end').hidden=false;$('et').focus({preventScroll:true})}
@@ -113,13 +127,20 @@ $('go').onclick=()=>{
   keep();$('grid').classList.remove('no');void $('grid').offsetWidth;$('grid').classList.add('no')};
 $('clear').onclick=()=>{sel.clear();draw()};$('mix').onclick=()=>{mix(left);move(draw)};
 $('copy').onclick=async()=>{const t=`넷씩 ${cur+1}번 판\n`+log.map(r=>r.map(g=>MARK[g]).join('')).join('\n')+'\n'+(location.protocol==='file:'?'':new URL(ROOT+(cur+1)+'/',location.href)+'\n')+'출처: GenRank.com';try{await navigator.clipboard.writeText(t);$('copy').textContent='복사했어요'}catch{$('copy').textContent='복사하지 못했어요. 다시 눌러 주세요'}};
+$('dare').onclick=async()=>{const b=$('dare'),t=b.textContent,url=new URL(ROOT+(cur+1)+'/?vs='+(4-life),location.href).href,text=`넷씩 ${cur+1}번 판, 나는 ${did(4-life)}. 이 판 풀어 볼래요?`;
+  if(navigator.share)try{return await navigator.share({text,url})}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);b.textContent='복사했어요. 친구에게 붙여 넣으세요'}catch{b.textContent='복사하지 못했어요. 다시 눌러 주세요'}setTimeout(()=>b.textContent=t,3000)};
 $('again').onclick=()=>{start();keep();scrollTo(0,0)};
 $('next').onclick=()=>{const o=B.map((_,k)=>(cur+1+k)%B.length);location.href=ROOT+((o.find(i=>!load(i)?.win)??o[0])+1)+'/'};
-function start(){left=mix(P.flatMap((s,g)=>s.names.map((n,j)=>({n:n.n,g,i:g*4+j}))));sel=new Set;life=4;log=[];tried=new Set;solved=[];$('end').hidden=true;$('play').hidden=false;$('lead').textContent=LEAD;$('copy').textContent='결과 복사하기';say('');draw()}
+function start(){left=mix(P.flatMap((s,g)=>s.names.map((n,j)=>({n:n.n,g,i:g*4+j}))));sel=new Set;life=4;log=[];tried=new Set;solved=[];$('end').hidden=true;$('play').hidden=false;$('lead').textContent=LEAD;$('copy').textContent='결과 복사';say('');draw()}
 function show(i){cur=i;P=B[i].sets;$('no').textContent=(i===TODAY?'오늘의 판 · ':'')+(i+1)+'번';const [y,m,d]=B[i].week.split('-').map(Number);$('week').textContent=`${y}년 ${m}월 ${d}일`;$('hint').querySelectorAll('a').forEach((a,k)=>{a.textContent=P[k].q;a.href='https://www.genrank.com/ko-kr/q/'+P[k].slug});$('today').textContent=`다른 판 (오늘은 ${TODAY+1}번)`;
   const o=load(i);start();
   if(o){({solved,life,log}=o);tried=new Set(o.tried);left=left.filter(w=>!solved.includes(w.g));if(!life)finish(false);else if(!left.length)finish(true);else draw()}list()}
+// 어제 판 정답. 공개 첫날(1월 1일)에는 어제 판이 없다
+function yesterday(){const s=$('yday');if(!s)return;if(DAY<1){s.hidden=true;return}const i=(TODAY+B.length-1)%B.length,Q=B[i].sets,o=load(i);$('yn').textContent=i+1;$('yme').textContent=o?.win?`나는 ${did(4-o.life)}.`:o&&!o.life?'나는 끝까지 묶지 못했어요.':'';
+  $('ykey').replaceChildren(...Q.map((_,g)=>open(g,Q)));$('ykey').querySelectorAll('.tile').forEach(t=>t.style.viewTransitionName='');
+  const W=Q.flatMap(q=>q.names.filter(n=>Object.keys(n.also).length).map(n=>n.n));$('ytrap').textContent=W.length?'두 질문에 모두 나온 함정: '+W.join(', '):'';$('ygo').href=ROOT+(i+1)+'/'}
 // 첫 공개 때 쓰던 #3 같은 주소는 새 주소로 보낸다
 const h=+location.hash.slice(1),old=!PAGE&&Number.isInteger(h)&&h>=1&&h<=B.length;
-if(old)location.replace(ROOT+h+'/');else{show(PAGE?PAGE-1:TODAY);
+if(old)location.replace(ROOT+h+'/');else{show(PAGE?PAGE-1:TODAY);yesterday();if(VS!==null&&$('end').hidden)note(`친구가 보낸 도전장이에요. 친구는 ${did(VS)}.`);
 if(Date.now()-Date.parse(P&&B[cur].week)>15*864e5)note('지난 답으로 만든 판이에요. 새 답을 받지 못했거나, 새 답에서 이름이 바뀌었어요.')}}</script></body></html>

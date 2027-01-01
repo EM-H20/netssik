@@ -21,11 +21,11 @@ h1{font:400 40px/1 var(--fat);margin:0}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 button{font:800 16px/1.2 "Gothic A1","Apple SD Gothic Neo",sans-serif;color:var(--ink);cursor:pointer;border:0;border-radius:12px;touch-action:manipulation}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}h2:focus-visible{outline:0}
-#board{container-type:inline-size}
+#board,.sec{container-type:inline-size}
 #grid,.four{--w:calc((100cqi - 24px)/4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
 /* 패: 앞면 아래로 옆면 두께가 보인다 */
 .tile{display:grid;place-content:center;text-align:center;height:clamp(68px,19cqi,92px);padding:4px;border-radius:12px;background:var(--face);color:var(--ink);font-weight:800;line-height:1.2;
-  font-size:clamp(13px,calc((var(--w) - 10px)/var(--n)),22px);overflow-wrap:anywhere;box-shadow:0 7px 0 var(--edge),0 12px 14px -4px #0003;transition:transform .22s var(--out),box-shadow .22s var(--out),background-color .12s}
+  font-size:clamp(13px,calc((var(--w) - 10px)/var(--n)),min(22px,calc(var(--w)*.22)));overflow-wrap:anywhere;box-shadow:0 7px 0 var(--edge),0 12px 14px -4px #0003;transition:transform .22s var(--out),box-shadow .22s var(--out),background-color .12s}
 @media(hover:hover){button.tile:not([aria-pressed=true]):hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--edge),0 15px 16px -4px #0003}}
 .tile[aria-pressed=true]{background:var(--hot);transform:translateY(-4px);box-shadow:0 11px 0 var(--hotedge),0 18px 16px -4px #0004}
 button.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 4px 6px -2px #0003}
@@ -39,11 +39,14 @@ button.tile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 4p
 #life i{width:14px;height:18px;border-radius:4px;background:var(--face);box-shadow:0 3px 0 var(--edge);transition:.3s var(--out)}#life i.x{background:var(--deep);box-shadow:none;transform:translateY(3px)}
 .row{display:flex;gap:8px}.row button{min-height:54px;padding:0 16px;background:var(--deep);color:#fff}
 .row button:hover:enabled{background:#053a2f}.row button:disabled{cursor:default}#clear:disabled{color:#8fb8ab}
-.row .main{flex:1;background:var(--hot);color:var(--ink);font-size:18px}.row .main:hover:enabled{background:#ffc659}.row .main:disabled{background:var(--deep);color:var(--soft);font-size:16px}
-#end{padding-top:12px}
+.row .main{flex:1;background:var(--hot);color:var(--ink);font-size:18px}.row .main:hover:enabled{background:#ffc659}.row .main:enabled,a.main{box-shadow:0 5px 0 var(--hotedge);transition:transform .22s var(--out),box-shadow .22s var(--out)}.row .main:enabled:active,a.main:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hotedge)}.row .main:disabled{background:var(--deep);color:var(--soft);font-size:16px}
+/* 다 풀면 네 묶음을 낮춰 결과와 도전장 버튼이 첫 화면에 들어오게 한다 */
+#done.all .set{margin-bottom:10px}#done.all .set>a{padding:5px 0;font-size:17px}.set .tile{height:auto;min-height:68px;padding:6px 4px}#done.all .tile,.mini .tile{min-height:54px}
+#done.win .tile{animation:hop .5s var(--out) calc(.35s + var(--i)*35ms)}@keyframes hop{35%{transform:translateY(-10px);box-shadow:0 15px 0 var(--e)}}
+#end{padding-top:8px}.sum{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.sum h2{margin:0}.sum #vs{margin:6px 0 0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:0;padding:0;list-style:none}#list a{display:grid;place-content:center;border-radius:12px;font-weight:800;text-decoration:none;min-height:48px;background:var(--deep);color:#fff}#list a:hover{background:#053a2f}#list .ok{background:var(--c3);color:var(--ink)}#list .ok:hover{background:#ffe97d}#list [aria-current]{outline:2px solid #fff;outline-offset:2px}
 h2{font:400 clamp(26px,7.6vw,34px)/1.2 var(--fat);margin:0 0 14px;text-wrap:balance}
-#marks{display:grid;gap:5px;margin-bottom:20px}#marks div{display:flex;gap:5px}#marks i{width:26px;height:20px;border-radius:5px;background:var(--c)}
+#marks{display:grid;gap:3px;flex:none}#marks div{display:flex;gap:3px}#marks i{width:16px;height:12px;border-radius:3px;background:var(--c)}
 h3{font-size:16px;font-weight:800;margin:24px 0 4px}#why{margin:0;padding:0;list-style:none}#why li{padding:4px 0}
 .hint{margin:0 0 4px;color:var(--soft)}
 footer{margin-top:28px;font-size:14px;color:var(--soft)}
@@ -51,10 +54,16 @@ footer{margin-top:28px;font-size:14px;color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 ::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--out)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#hint{margin-top:20px}summary{cursor:pointer;font-weight:700;padding:10px 0}#hint ul,.plain{margin:0;padding:0;list-style:none}#hint li,.plain li{padding:5px 0}
-#note{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--deep);font-weight:700}
+#hint{margin-top:20px}summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid;border-width:0 2.4px 2.4px 0;transform:rotate(45deg);transition:transform .22s var(--out)}[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.fold{margin-top:12px}#hint ul,.plain{margin:0;padding:0;list-style:none}#hint li,.plain li{padding:5px 0}
+#note{margin:14px 0 16px;padding:12px 14px;border-radius:12px;background:var(--deep);font-weight:700}
 .about p{margin:0 0 8px;text-wrap:pretty}.about{margin-top:28px}
-#end .row{flex-wrap:wrap}#next{flex:1 0 100%}#copy,#again{flex:1 1 0}
+#end .row{flex-wrap:wrap;gap:13px 8px}#dare{flex:1 0 100%}#next,#copy,#again{flex:1 1 0;padding:0 8px}#vs{font-weight:700}
+.sec{margin-top:40px}.sec h2{margin-bottom:6px}/* 어제 판은 어두운 천 위에 놓아 오늘 판과 나눈다 */
+#yday{margin-top:36px;padding:28px 0 24px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}#ykey{margin-top:12px}.mini .set{margin-bottom:14px}.mini .set>a{padding:6px 0;font-size:16px}
+.sec p{text-wrap:pretty}#ytrap{margin:18px 0 4px}#ytrap:empty{display:none}.go{display:inline-block;padding:10px 0;font-weight:700}
+.fact{padding:18px 0 14px}.fact b{font-size:20px;line-height:1.35;display:block;text-wrap:balance}.fact p{margin:8px 0 0}.fact a{display:inline-block;padding:8px 0}
+.pips{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pips li{display:grid;grid-template-columns:minmax(0,8.2em) auto max-content;gap:12px;align-items:center;font-weight:700;white-space:nowrap}.pips span{display:flex;gap:5px}.pips i{width:16px;height:20px;border-radius:4px;background:var(--deep)}.pips .on{background:var(--c);box-shadow:0 3px 0 var(--e)}
 </style></head><body><main>
 <header><span class="logo" aria-hidden="true"><i style="--c:var(--c0)"></i><i style="--c:var(--c1)"></i><i style="--c:var(--c2)"></i><i style="--c:var(--c3)"></i></span><a href="../../" style="font:400 40px/1 var(--fat);text-decoration:none">넷씩</a></header>
 <h2 style="margin-top:24px">단풍 구경하기 좋은 산 추천해 줘</h2><p style="text-wrap:balance">이 질문에 AI가 답한 이름 가운데 3번 판에 쓴 네 개예요.</p>

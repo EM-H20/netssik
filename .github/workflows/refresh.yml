@@ -22,8 +22,8 @@ jobs:
       - name: 바뀌었으면 올리고 배포
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          git add boards.json index.html 404.html sitemap.xml q [0-9]*
+          git add boards.json index.html 404.html sitemap.xml q found [0-9]*
           if git diff --cached --quiet; then echo "새 답이 없습니다"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: 새 주의 답으로 판 갱신"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: 오늘 날짜와 새 답으로 다시 만들기"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

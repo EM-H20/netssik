@@ -4,11 +4,13 @@
 !/README.md
 !/index.html
 !/boards.json
+!/facts.json
 !/demo.mp4
 !/404.html
 !/sitemap.xml
 !/[0-9]*/
 !/q/
+!/found/
 !/og/
 !/.github/
 !/pipeline/
@@ -21,6 +23,7 @@
 !/pipeline/label.py
 !/pipeline/make.py
 !/pipeline/pick.py
+!/pipeline/facts.py
 !/pipeline/solve.py
 !/pipeline/refresh.py
 !/pipeline/test_refresh.py
